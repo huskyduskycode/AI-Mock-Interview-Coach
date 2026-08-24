@@ -1,0 +1,62 @@
+[
+    {
+        "title": "Two Sum",
+        "difficulty": "Easy",
+        "topics": ["Array", "Hash Table"],
+        "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target."
+    },
+    {
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "topics": ["String", "Stack"],
+        "description": "Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid."
+    },
+    {
+        "title": "Best Time to Buy and Sell Stock",
+        "difficulty": "Easy",
+        "topics": ["Array", "Dynamic Programming"],
+        "description": "Given an array of prices, find the maximum profit you can achieve by buying and selling a stock."
+    },
+    {
+        "title": "Binary Search",
+        "difficulty": "Easy",
+        "topics": ["Array", "Binary Search"],
+        "description": "Given a sorted array of integers and a target value, return the index of the target if it exists."
+    },
+    {
+        "title": "Merge Two Sorted Lists",
+        "difficulty": "Easy",
+        "topics": ["Linked List", "Recursion"],
+        "description": "Merge two sorted linked lists and return the merged list."
+    },
+    {
+        "title": "Group Anagrams",
+        "difficulty": "Medium",
+        "topics": ["Array", "Hash Table", "String", "Sorting"],
+        "description": "Given an array of strings, group the anagrams together."
+    },
+    {
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "topics": ["Array", "Hash Table", "Heap"],
+        "description": "Given an integer array, return the k most frequent elements."
+    },
+    {
+        "title": "Longest Substring Without Repeating Characters",
+        "difficulty": "Medium",
+        "topics": ["Hash Table", "String", "Sliding Window"],
+        "description": "Given a string, find the length of the longest substring without repeating characters."
+    },
+    {
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "topics": ["Array", "DFS", "BFS", "Matrix"],
+        "description": "Given a grid representing land and water, count the number of islands."
+    },
+    {
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "topics": ["Graph", "BFS", "DFS", "Topological Sort"],
+        "description": "Determine whether all courses can be finished given prerequisite relationships."
+    }
+]
