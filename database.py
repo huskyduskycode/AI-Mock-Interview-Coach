@@ -62,6 +62,28 @@ def create_tables():
             FOREIGN KEY(interview_id) REFERENCES interviews(id)
         )
     """)
+    # ==========================
+    # Users Table Migration
+    # ==========================
+
+    cursor.execute("PRAGMA table_info(users)")
+
+    existing_user_columns = [
+        column[1]
+        for column in cursor.fetchall()
+    ]
+
+    if "supabase_user_id" not in existing_user_columns:
+        cursor.execute("""
+            ALTER TABLE users
+            ADD COLUMN supabase_user_id TEXT
+        """)
+
+    cursor.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS
+        idx_users_supabase_user_id
+        ON users(supabase_user_id)
+    """)
 
     # ==========================
     # Database Migration
@@ -111,19 +133,46 @@ def create_tables():
     connection.close()
 
 
-def save_user(name, email, resume_name):
+
+def save_user(name, email, resume_name, supabase_user_id=None):
     """
-    Save user details into the database.
-    Returns the generated user ID.
+    Save user details or reuse an existing user record.
+    Returns the SQLite user ID.
     """
 
     connection = get_connection()
     cursor = connection.cursor()
 
+    # Check whether this Supabase user already exists
+    if supabase_user_id:
+
+        cursor.execute("""
+            SELECT id
+            FROM users
+            WHERE supabase_user_id = ?
+        """, (supabase_user_id,))
+
+        existing_user = cursor.fetchone()
+
+        if existing_user:
+            user_id = existing_user[0]
+
+            cursor.execute("""
+                UPDATE users
+                SET name = ?, email = ?, resume_name = ?
+                WHERE id = ?
+            """, (name, email, resume_name, user_id))
+
+            connection.commit()
+            connection.close()
+
+            return user_id
+
+    # Create a new SQLite user
     cursor.execute("""
-        INSERT INTO users(name, email, resume_name)
-        VALUES (?, ?, ?)
-    """, (name, email, resume_name))
+        INSERT INTO users(name, email, resume_name, supabase_user_id)
+        VALUES (?, ?, ?, ?)
+    """, (name, email, resume_name, supabase_user_id))
 
     connection.commit()
 
@@ -132,6 +181,7 @@ def save_user(name, email, resume_name):
     connection.close()
 
     return user_id
+
 
 
 def save_interview(

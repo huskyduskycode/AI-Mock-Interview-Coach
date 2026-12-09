@@ -4,16 +4,15 @@ from config import model
 
 overall_feedback_prompt = PromptTemplate(
     template="""
-You are a Senior Technical Interviewer.
+You are an expert technical interviewer.
 
-Below is the complete interview.
+Evaluate the candidate based on the interview information below.
 
-Interview:
 {interview}
 
-Evaluate the candidate professionally.
+Provide a concise and fair evaluation.
 
-Return ONLY in the following format.
+Follow this exact format:
 
 Overall Score: x/10
 
@@ -26,26 +25,25 @@ Problem Solving: x/10
 Confidence: x/10
 
 Strengths:
-- Point 1
-- Point 2
-- Point 3
+- Maximum 3 short points
 
 Weaknesses:
-- Point 1
-- Point 2
-- Point 3
+- Maximum 3 short points
 
 Suggestions:
-- Point 1
-- Point 2
-- Point 3
+- Maximum 3 short points
 
 Final Remark:
-One short paragraph describing whether the candidate is interview ready.
+A short paragraph about interview readiness.
+
+Rules:
+- Give scores based on actual answers.
+- Do not invent information.
+- Keep feedback concise.
+- Return all scores out of 10.
 """,
     input_variables=["interview"]
 )
-
 
 def generate_overall_feedback(interview, return_usage=False):
 

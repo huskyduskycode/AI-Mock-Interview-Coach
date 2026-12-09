@@ -5,10 +5,12 @@ venv/
 # Environment Variables
 .env
 .env.*
+!.env.example
 
 # Python Cache
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 
 # Database
 *.db
@@ -17,7 +19,10 @@ __pycache__/
 
 # Uploaded Files
 uploaded_files/
-*.pdf
+
+# Logs and Temporary Files
+*.log
+tempCodeRunnerFile.py
 
 # Streamlit Secrets
 .streamlit/secrets.toml
