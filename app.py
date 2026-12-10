@@ -1,6 +1,7 @@
 import logging
 import time
 import streamlit as st
+import os
 from auth_service import signup_user, login_user, reset_password
 from supabase_client import (
     create_supabase_client,
@@ -1479,6 +1480,7 @@ if uploaded_file is not None:
     if st.button("Generate Interview Questions"):
 
         # Save uploaded resume locally
+        os.makedirs("uploaded_files", exist_ok=True)
         with open("uploaded_files/resume.pdf", "wb") as f:
             f.write(uploaded_file.getbuffer())
 
