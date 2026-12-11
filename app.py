@@ -1001,6 +1001,126 @@ if st.session_state.get("password_recovery", False):
 
 if not st.session_state.auth_user_id:
 
+    
+    st.markdown("""
+    
+
+<style>
+/* ===== LOGIN PAGE BACKGROUND ===== */
+
+[data-testid="stAppViewContainer"] {
+    background:
+        linear-gradient(
+            120deg,
+            rgba(3, 15, 38, 0.82),
+            rgba(5, 30, 65, 0.58),
+            rgba(2, 13, 32, 0.78)
+        ),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1920&q=85")
+        center center / cover no-repeat fixed !important;
+}
+
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+/* ===== PAGE SPACING ===== */
+
+.block-container {
+    max-width: 1100px !important;
+    padding-top: 3rem !important;
+}
+
+/* ===== MAIN HEADING ===== */
+
+h1 {
+    color: #ffffff !important;
+    text-align: center !important;
+    font-size: 42px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: #e2eaff !important;
+    text-align: center !important;
+}
+
+/* ===== WELCOME TEXT ===== */
+
+.stApp p {
+    color: #d5e4fa;
+}
+
+/* ===== GLASS LOGIN CARD ===== */
+
+[data-testid="stTabs"] {
+    max-width: 570px;
+    margin: 25px auto 0 auto !important;
+    padding: 25px !important;
+    background: rgba(5, 22, 48, 0.82) !important;
+    border: 1px solid rgba(80, 180, 255, 0.45) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== TAB LABELS ===== */
+
+[data-testid="stTabs"] button {
+    color: #dbeafe !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+/* ===== INPUT FIELDS ===== */
+
+[data-testid="stTextInput"] input {
+    background: rgba(15, 38, 72, 0.85) !important;
+    color: #ffffff !important;
+    border: 1px solid #34577e !important;
+    border-radius: 12px !important;
+    min-height: 48px !important;
+}
+
+[data-testid="stTextInput"] input:focus {
+    border: 1px solid #20baff !important;
+    box-shadow: 0 0 0 2px rgba(32, 186, 255, 0.15) !important;
+}
+
+[data-testid="stTextInput"] label {
+    color: #e5efff !important;
+    font-weight: 600 !important;
+}
+
+/* ===== BUTTONS ===== */
+
+.stButton > button {
+    background: linear-gradient(90deg, #08b9ed, #0758ed) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    min-height: 48px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    transition: 0.2s ease-in-out;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(90deg, #079bd4, #0646c7) !important;
+    border: 1px solid #54caff !important;
+    transform: translateY(-1px);
+}
+
+/* ===== ALERTS ===== */
+
+[data-testid="stAlert"] {
+    border-radius: 12px !important;
+}
+</style>
+
+    """, unsafe_allow_html=True)
+
+
     st.title("🤖 AI Mock Interview Coach")
     st.subheader("Welcome! Please login or create an account.")
 
